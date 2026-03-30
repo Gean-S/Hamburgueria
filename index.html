@@ -1,0 +1,2381 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fire & Spice | Hamburgueria Gourmet</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@400;700;900&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Reset e variáveis CSS */
+        :root {
+            --primary-red: #8B0000;
+            --dark-orange: #D35400;
+            --mustard: #F39C12;
+            --vibrant-yellow: #F1C40F;
+            --matte-black: #1C1C1C;
+            --off-white: #F5F5F5;
+            --transition-fast: 0.3s ease;
+            --transition-medium: 0.5s ease;
+            --transition-slow: 0.8s ease;
+            --shadow-light: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --shadow-medium: 0 8px 15px rgba(0, 0, 0, 0.2);
+            --shadow-heavy: 0 15px 25px rgba(0, 0, 0, 0.3);
+            --border-radius: 12px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: var(--matte-black);
+            color: var(--off-white);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 900;
+        }
+
+        .logo-text {
+            font-family: 'Anton', sans-serif;
+            font-weight: 400;
+            letter-spacing: 1px;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section-padding {
+            padding: 80px 0;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .section-title {
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            width: 60%;
+            height: 4px;
+            background: linear-gradient(to right, var(--primary-red), var(--mustard));
+            bottom: -10px;
+            left: 20%;
+            border-radius: 2px;
+        }
+
+        .highlight {
+            color: var(--vibrant-yellow);
+        }
+
+        /* Botões */
+        .btn {
+            display: inline-block;
+            padding: 14px 30px;
+            border-radius: 50px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            border: none;
+            font-size: 1rem;
+            text-decoration: none;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background-color: var(--mustard);
+            color: var(--matte-black);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--vibrant-yellow);
+            transform: scale(1.05);
+            box-shadow: var(--shadow-medium);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--off-white);
+            border: 2px solid var(--mustard);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--mustard);
+            color: var(--matte-black);
+            transform: scale(1.05);
+        }
+
+        .btn-order {
+            background-color: var(--mustard);
+            color: var(--matte-black);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .btn-order:hover {
+            color: var(--matte-black);
+            transform: scale(1.05);
+        }
+
+        .btn-order::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--vibrant-yellow);
+            z-index: -1;
+            transform: scaleX(0);
+            transform-origin: right;
+            transition: transform var(--transition-medium);
+        }
+
+        .btn-order:hover::after {
+            transform: scaleX(1);
+            transform-origin: left;
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background-color: rgba(28, 28, 28, 0.95);
+            padding: 15px 0;
+            transition: all var(--transition-medium);
+            box-shadow: var(--shadow-light);
+        }
+
+        header.scrolled {
+            padding: 10px 0;
+            background-color: rgba(28, 28, 28, 0.98);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo img {
+            height: 60px; /* Aumentado para melhor visibilidade */
+            margin-right: 10px;
+        }
+
+        .logo h1 {
+            font-size: 1.8rem;
+            color: var(--mustard);
+        }
+
+        /* Menu de navegação */
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-menu li {
+            margin-left: 30px;
+        }
+
+        .nav-menu a {
+            color: var(--off-white);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1rem;
+            position: relative;
+            padding: 5px 0;
+            transition: color var(--transition-fast);
+        }
+
+        .nav-menu a:hover {
+            color: var(--mustard);
+        }
+
+        .nav-menu a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background-color: var(--mustard);
+            bottom: 0;
+            left: 0;
+            transition: width var(--transition-medium);
+        }
+
+        .nav-menu a:hover::after {
+            width: 100%;
+        }
+
+        .nav-cta {
+            margin-left: 40px;
+        }
+
+        /* Menu hamburger para mobile */
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            background: none;
+            border: none;
+            width: 30px;
+            height: 24px;
+            position: relative;
+            z-index: 1001;
+        }
+
+        .hamburger span {
+            display: block;
+            position: absolute;
+            height: 3px;
+            width: 100%;
+            background: var(--mustard);
+            border-radius: 3px;
+            transition: all var(--transition-medium);
+        }
+
+        .hamburger span:nth-child(1) { top: 0; }
+        .hamburger span:nth-child(2) { top: 10px; }
+        .hamburger span:nth-child(3) { top: 20px; }
+
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(45deg);
+            top: 10px;
+        }
+
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg);
+            top: 10px;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1568901346375-23c9450c58cd?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1998&q=80') center/cover no-repeat;
+        }
+
+        .hero-content {
+            max-width: 700px;
+            z-index: 2;
+        }
+
+        .hero h2 {
+            font-size: 4.5rem;
+            margin-bottom: 10px;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: slideUpFade 1s forwards 0.5s;
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: slideUpFade 1s forwards 0.8s;
+        }
+
+        @keyframes slideUpFade {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-burger {
+            position: absolute;
+            right: 5%;
+            bottom: 10%;
+            width: 500px;
+            height: 500px;
+            background: url('https://images.unsplash.com/photo-1565299507177-b0ac66763828?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1922&q=80') center/cover no-repeat;
+            border-radius: 50%;
+            box-shadow: var(--shadow-heavy);
+            z-index: 1;
+        }
+
+        /* Seção Destaques */
+        .highlights {
+            background-color: var(--matte-black);
+        }
+
+        .carousel {
+            position: relative;
+            overflow: hidden;
+            margin: 50px auto;
+            max-width: 1000px;
+            height: 400px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-heavy);
+        }
+
+        .carousel-slides {
+            display: flex;
+            width: 300%;
+            height: 100%;
+            transition: transform var(--transition-slow);
+        }
+
+        .carousel-slide {
+            width: 33.333%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .slide-content {
+            z-index: 2;
+            max-width: 500px;
+        }
+
+        .slide-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            filter: brightness(0.6);
+            transition: transform 0.5s ease;
+        }
+
+        .carousel-slide:hover .slide-bg {
+            transform: scale(1.05);
+        }
+
+        .carousel-indicators {
+            display: flex;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        .indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.3);
+            margin: 0 8px;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+
+        .indicator.active {
+            background-color: var(--mustard);
+            transform: scale(1.3);
+        }
+
+        /* Seção Depoimentos */
+        .testimonials {
+            background-color: #2C2C2C;
+        }
+
+        .testimonial-cards {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .testimonial-card {
+            background-color: var(--matte-black);
+            border-radius: var(--border-radius);
+            padding: 30px;
+            width: 300px;
+            box-shadow: var(--shadow-medium);
+            transition: all var(--transition-medium);
+            position: relative;
+            transform-style: preserve-3d;
+            perspective: 1000px;
+        }
+
+        .testimonial-card:hover {
+            transform: rotateY(10deg) rotateX(5deg) translateY(-10px);
+            box-shadow: var(--shadow-heavy);
+        }
+
+        .stars {
+            color: var(--vibrant-yellow);
+            margin-bottom: 15px;
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 20px;
+        }
+
+        .customer-name {
+            font-weight: 700;
+            color: var(--mustard);
+        }
+
+        /* Seção Menu */
+        .menu {
+            background-color: var(--matte-black);
+        }
+
+        .menu-filters {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin: 40px 0;
+        }
+
+        .filter-btn {
+            padding: 10px 25px;
+            background-color: #333;
+            color: var(--off-white);
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            font-weight: 700;
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            background-color: var(--mustard);
+            color: var(--matte-black);
+        }
+
+        .menu-items {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .menu-item {
+            background-color: #2C2C2C;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow-light);
+            transition: all var(--transition-medium);
+            transform-style: preserve-3d;
+        }
+
+        .menu-item:hover {
+            transform: rotateY(15deg) scale(1.03);
+            box-shadow: var(--shadow-heavy);
+        }
+
+        .menu-item-img {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+            transition: transform var(--transition-medium);
+        }
+
+        .menu-item:hover .menu-item-img {
+            transform: scale(1.1);
+        }
+
+        .menu-item-content {
+            padding: 20px;
+        }
+
+        .menu-item-title {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+
+        .menu-item h3 {
+            font-size: 1.3rem;
+            color: var(--off-white);
+        }
+
+        .price {
+            color: var(--mustard);
+            font-weight: 700;
+            font-size: 1.3rem;
+        }
+
+        .menu-item-description {
+            color: #aaa;
+            margin-bottom: 20px;
+            font-size: 0.95rem;
+        }
+
+        .add-to-cart {
+            width: 100%;
+            padding: 12px;
+            background-color: #444;
+            color: var(--off-white);
+            border: none;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            font-weight: 700;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .add-to-cart:hover {
+            background-color: var(--mustard);
+            color: var(--matte-black);
+        }
+
+        /* Modal de detalhes */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all var(--transition-medium);
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal {
+            background-color: var(--matte-black);
+            width: 90%;
+            max-width: 800px;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            transform: translateY(50px);
+            opacity: 0;
+            transition: all var(--transition-medium);
+            box-shadow: var(--shadow-heavy);
+        }
+
+        .modal-overlay.active .modal {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: none;
+            border: none;
+            color: var(--off-white);
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: color var(--transition-fast);
+        }
+
+        .modal-close:hover {
+            color: var(--mustard);
+        }
+
+        /* Seção História */
+        .story {
+            background: linear-gradient(rgba(0, 0, 0, 0.9), rgba(0, 0, 0, 0.8)), url('https://images.unsplash.com/photo-1513104890138-7c749659a591?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80') center/cover fixed;
+        }
+
+        .story-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .quality-features {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 40px;
+            margin-top: 60px;
+        }
+
+        .quality-feature {
+            width: 200px;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all var(--transition-medium);
+        }
+
+        .quality-feature.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            color: var(--mustard);
+            margin-bottom: 20px;
+            transition: all var(--transition-fast);
+        }
+
+        .quality-feature:hover .feature-icon {
+            color: var(--vibrant-yellow);
+            transform: scale(1.2);
+        }
+
+        /* Seção Localização */
+        .location {
+            background-color: var(--matte-black);
+        }
+
+        .location-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .map-container {
+            flex: 1;
+            min-width: 300px;
+            height: 400px;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow-medium);
+        }
+
+        .map-placeholder {
+            width: 100%;
+            height: 100%;
+            background-color: #444;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: var(--off-white);
+        }
+
+        .contact-info {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .status-open {
+            color: #2ecc71;
+            font-weight: 700;
+        }
+
+        .status-closed {
+            color: #e74c3c;
+            font-weight: 700;
+        }
+
+        .contact-form {
+            margin-top: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 15px;
+            background-color: #333;
+            border: 2px solid #444;
+            border-radius: var(--border-radius);
+            color: var(--off-white);
+            font-family: 'Roboto', sans-serif;
+            transition: all var(--transition-fast);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--mustard);
+        }
+
+        .form-control.error {
+            border-color: #e74c3c;
+        }
+
+        .form-control.success {
+            border-color: #2ecc71;
+        }
+
+        .error-message {
+            color: #e74c3c;
+            font-size: 0.9rem;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .error-message.show {
+            display: block;
+        }
+
+        /* Carrinho de compras - Tornado mais visível */
+        .cart-icon {
+            position: relative;
+            margin-left: 20px;
+            cursor: pointer;
+            background-color: var(--mustard);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all var(--transition-fast);
+            box-shadow: var(--shadow-medium);
+        }
+
+        .cart-icon:hover {
+            transform: scale(1.1);
+            background-color: var(--vibrant-yellow);
+        }
+
+        .cart-icon i {
+            font-size: 1.5rem;
+            color: var(--matte-black);
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background-color: var(--primary-red);
+            color: var(--off-white);
+            border-radius: 50%;
+            width: 26px;
+            height: 26px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 0.9rem;
+            font-weight: 900;
+            border: 2px solid var(--matte-black);
+            box-shadow: 0 0 5px rgba(0,0,0,0.5);
+        }
+
+        .cart-sidebar {
+            position: fixed;
+            top: 0;
+            right: -450px;
+            width: 400px;
+            height: 100%;
+            background-color: var(--matte-black);
+            z-index: 2001;
+            box-shadow: var(--shadow-heavy);
+            transition: right var(--transition-medium);
+            padding: 25px;
+            overflow-y: auto;
+            border-left: 3px solid var(--mustard);
+        }
+
+        .cart-sidebar.active {
+            right: 0;
+        }
+
+        .cart-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            z-index: 2000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all var(--transition-medium);
+        }
+
+        .cart-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #111;
+            padding: 60px 0 30px;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-column {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .footer-column h3 {
+            color: var(--mustard);
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: #aaa;
+            text-decoration: none;
+            transition: color var(--transition-fast);
+        }
+
+        .footer-links a:hover {
+            color: var(--mustard);
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: #333;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--off-white);
+            font-size: 1.2rem;
+            transition: all var(--transition-fast);
+        }
+
+        .social-icon:hover {
+            background-color: var(--mustard);
+            color: var(--matte-black);
+            transform: translateY(-5px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid #333;
+            color: #777;
+            font-size: 0.9rem;
+        }
+
+        /* Animações de loading */
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--matte-black);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity var(--transition-slow), visibility var(--transition-slow);
+        }
+
+        .loading-overlay.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .burger-loader {
+            width: 100px;
+            height: 100px;
+            position: relative;
+        }
+
+        .burger-layer {
+            position: absolute;
+            width: 100%;
+            height: 15px;
+            background-color: var(--mustard);
+            border-radius: 10px;
+            left: 0;
+            animation: burger-build 3s ease-in-out infinite;
+        }
+
+        .burger-layer:nth-child(1) { top: 0; animation-delay: 0s; }
+        .burger-layer:nth-child(2) { top: 20px; animation-delay: 0.2s; }
+        .burger-layer:nth-child(3) { top: 40px; animation-delay: 0.4s; }
+        .burger-layer:nth-child(4) { top: 60px; animation-delay: 0.6s; }
+        .burger-layer:nth-child(5) { top: 80px; animation-delay: 0.8s; }
+
+        @keyframes burger-build {
+            0%, 100% { transform: scaleX(0); opacity: 0; }
+            10%, 90% { transform: scaleX(1); opacity: 1; }
+        }
+
+        /* Responsividade */
+        @media (max-width: 992px) {
+            .hero h2 {
+                font-size: 3.5rem;
+            }
+            
+            .hero-burger {
+                width: 400px;
+                height: 400px;
+            }
+            
+            .section-title {
+                font-size: 2.4rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hamburger {
+                display: block;
+            }
+            
+            .nav-menu {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 80%;
+                max-width: 300px;
+                height: 100%;
+                background-color: var(--matte-black);
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                transition: right var(--transition-medium);
+                box-shadow: var(--shadow-heavy);
+                z-index: 1000;
+            }
+            
+            .nav-menu.active {
+                right: 0;
+            }
+            
+            .nav-menu li {
+                margin: 15px 0;
+            }
+            
+            .nav-cta {
+                margin-left: 0;
+                margin-top: 20px;
+            }
+            
+            .hero h2 {
+                font-size: 2.8rem;
+            }
+            
+            .hero-burger {
+                width: 300px;
+                height: 300px;
+                bottom: 5%;
+            }
+            
+            .carousel {
+                height: 350px;
+            }
+            
+            .menu-items {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+            
+            .cart-sidebar {
+                width: 90%;
+                right: -100%;
+            }
+            
+            .cart-icon {
+                width: 45px;
+                height: 45px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero h2 {
+                font-size: 2.2rem;
+            }
+            
+            .hero p {
+                font-size: 1.2rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .carousel {
+                height: 300px;
+            }
+            
+            .btn {
+                padding: 12px 25px;
+                font-size: 0.9rem;
+            }
+            
+            .quality-feature {
+                width: 100%;
+            }
+            
+            .cart-icon {
+                width: 40px;
+                height: 40px;
+            }
+            
+            .cart-icon i {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="burger-loader">
+            <div class="burger-layer"></div>
+            <div class="burger-layer"></div>
+            <div class="burger-layer"></div>
+            <div class="burger-layer"></div>
+            <div class="burger-layer"></div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header id="header">
+        <div class="container header-container">
+            <div class="logo"></div>
+        
+            <button class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#menu">Menu</a></li>
+                <li><a href="#combos">Combos</a></li>
+                <li><a href="#story">Nossa História</a></li>
+                <li><a href="#location">Contato & Localização</a></li>
+                <li class="nav-cta"><a href="#order" class="btn btn-order">Peça Agora</a></li>
+                <li class="cart-icon" id="cartIcon">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count" id="cartCount">0</span>
+                </li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container hero-content">
+            <h2>Onde o Sabor Encontra a <span class="highlight">Chama</span></h2>
+            <p>Hambúrgueres artesanais com toques exclusivos de especiarias e ingredientes selecionados. Uma explosão de sabor em cada mordida!</p>
+            <a href="#menu" class="btn btn-primary">Ver Cardápio Completo</a>
+        </div>
+        <div class="hero-burger" id="heroBurger"></div>
+    </section>
+
+    <!-- Destaques da Semana -->
+    <section class="highlights section-padding" id="combos">
+        <div class="container">
+            <h2 class="section-title text-center">Destaques da <span class="highlight">Semana</span></h2>
+            <div class="carousel">
+                <div class="carousel-slides" id="carouselSlides">
+                    <div class="carousel-slide">
+                        <div class="slide-bg" style="background-image: url('https://images.unsplash.com/photo-1553979459-d2229ba7433d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1968&q=80');"></div>
+                        <div class="slide-content">
+                            <h3>Combo Fire & Spice</h3>
+                            <p>Nosso hambúrguer premium com cheddar especial, bacon crocante, cebolas caramelizadas e molho da casa. Acompanha batatas rústicas e refrigerante.</p>
+                            <p class="price">R$ 49,90</p>
+                            <button class="btn btn-secondary add-to-cart-carousel" data-id="101">Adicionar ao Carrinho</button>
+                        </div>
+                    </div>
+                    <div class="carousel-slide">
+                        <div class="slide-bg" style="background-image: url('https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2071&q=80');"></div>
+                        <div class="slide-content">
+                            <h3>Combo Chama Dourada</h3>
+                            <p>Frango empanado crocante com queijo gouda, alface, tomate e maionese de ervas. Acompanha onion rings e suco natural.</p>
+                            <p class="price">R$ 44,90</p>
+                            <button class="btn btn-secondary add-to-cart-carousel" data-id="102">Adicionar ao Carrinho</button>
+                        </div>
+                    </div>
+                    <div class="carousel-slide">
+                        <div class="slide-bg" style="background-image: url('https://images.unsplash.com/photo-1568901346375-23c9450c58cd?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1998&q=80');"></div>
+                        <div class="slide-content">
+                            <h3>Combo Veggie Flame</h3>
+                            <p>Hambúrguer vegetariano de grão-de-bico com abobrinha grelhada, queijo vegano, rúcula e molho de iogurte. Acompanha batata-doce frita.</p>
+                            <p class="price">R$ 39,90</p>
+                            <button class="btn btn-secondary add-to-cart-carousel" data-id="103">Adicionar ao Carrinho</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="carousel-indicators" id="carouselIndicators">
+                <div class="indicator active" data-slide="0"></div>
+                <div class="indicator" data-slide="1"></div>
+                <div class="indicator" data-slide="2"></div>
+            </div>
+        </div>
+    </section>
+
+    
+    <!-- Menu Interativo -->
+    <section class="menu section-padding" id="menu">
+        <div class="container">
+            <h2 class="section-title text-center">Nosso <span class="highlight">Cardápio</span></h2>
+            <div class="menu-filters">
+                <button class="filter-btn active" data-filter="all">Todos</button>
+                <button class="filter-btn" data-filter="burger">Hambúrgueres</button>
+                <button class="filter-btn" data-filter="chicken">Frango</button>
+                <button class="filter-btn" data-filter="veggie">Vegetariano</button>
+                <button class="filter-btn" data-filter="side">Porções</button>
+                <button class="filter-btn" data-filter="drink">Bebidas</button>
+                <button class="filter-btn" data-filter="icecream">Sorvetes</button>
+                <button class="filter-btn" data-filter="dessert">Sobremesas</button>
+            </div>
+            <div class="menu-items" id="menuItems">
+                <!-- Itens do menu serão inseridos via JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Depoimentos -->
+    <section class="testimonials section-padding">
+        <div class="container">
+            <h2 class="section-title text-center">O que Nossos <span class="highlight">Clientes</span> Dizem</h2>
+            <div class="testimonial-cards">
+                <div class="testimonial-card">
+                    <div class="stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">"O melhor hambúrguer que já comi na vida! A carne é suculenta e o pão é perfeitamente tostado. Recomendo o Fire & Spice com cebola caramelizada."</p>
+                    <p class="customer-name">- João Silva</p>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                    </div>
+                    <p class="testimonial-text">"Ambiente incrível e atendimento excelente. Os ingredientes são de alta qualidade e dá para perceber a diferença. Volto sempre!"</p>
+                    <p class="customer-name">- Maria Santos</p>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">"Como vegetariana, fiquei impressionada com a opção Veggie Flame. Sabor único e textura incrível. Parabéns pela criatividade!"</p>
+                    <p class="customer-name">- Ana Oliveira</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- História e Ingredientes -->
+    <section class="story section-padding" id="story">
+        <div class="container">
+            <h2 class="section-title text-center">Nossa <span class="highlight">História</span></h2>
+            <div class="story-content">
+                <p>Fundada em 2018, a Fire & Spice nasceu da paixão por hambúrgueres artesanais e da crença de que comida de qualidade pode ser uma experiência transformadora. Nossa missão é elevar o conceito de street food a um nível gourmet, combinando técnicas tradicionais com toques modernos de especiarias.</p>
+                <p>Cada hambúrguer é cuidadosamente preparado com ingredientes selecionados, desde a carne 100% Angus até os pães artesanais assados diariamente. Nossos molhos secretos são criados com uma mistura exclusiva de especiarias que dão nome à nossa casa.</p>
+            </div>
+            <div class="quality-features">
+                <div class="quality-feature" id="quality1">
+                    <div class="feature-icon">
+                        <i class="fas fa-drumstick-bite"></i>
+                    </div>
+                    <h3>Carne Artesanal</h3>
+                    <p>Carne 100% Angus, moída na hora e temperada com especiarias exclusivas.</p>
+                </div>
+                <div class="quality-feature" id="quality2">
+                    <div class="feature-icon">
+                        <i class="fas fa-bread-slice"></i>
+                    </div>
+                    <h3>Pão Fresco Diário</h3>
+                    <p>Pães artesanais assados diariamente, com crosta crocante e miolo macio.</p>
+                </div>
+                <div class="quality-feature" id="quality3">
+                    <div class="feature-icon">
+                        <i class="fas fa-mortar-pestle"></i>
+                    </div>
+                    <h3>Molho Secreto</h3>
+                    <p>Nossa receita exclusiva com 12 especiarias diferentes, incluindo pimentas defumadas.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Localização e Contato -->
+    <section class="location section-padding" id="location">
+        <div class="container">
+            <h2 class="section-title text-center">Localização & <span class="highlight">Contato</span></h2>
+            <div class="location-container">
+                <div class="map-container">
+                    <div class="map-placeholder">
+                        <i class="fas fa-map-marked-alt" style="font-size: 3rem; margin-bottom: 20px;"></i>
+                        <h3>Fire & Spice Hamburgueria</h3>
+                        <p>Rua das Especiarias, 123</p>
+                        <p>Bairro do Sabor, São Paulo - SP</p>
+                        <p style="margin-top: 20px;">(Simulação - Local fictício)</p>
+                    </div>
+                </div>
+                <div class="contact-info">
+                    <h3>Horário de Funcionamento</h3>
+                    <p>Segunda a Quinta: 18h - 23h</p>
+                    <p>Sexta e Sábado: 18h - 00h</p>
+                    <p>Domingo: 18h - 22h</p>
+                    
+                    <div id="statusContainer" style="margin: 20px 0; padding: 15px; background-color: #333; border-radius: var(--border-radius);">
+                        <p><strong>Status:</strong> <span id="statusText">Carregando...</span></p>
+                    </div>
+                    
+                    <h3>Entre em Contato</h3>
+                    <div class="contact-form">
+                        <form id="contactForm">
+                            <div class="form-group">
+                                <input type="text" class="form-control" id="name" placeholder="Seu nome" required>
+                                <div class="error-message" id="nameError">Por favor, insira seu nome.</div>
+                            </div>
+                            <div class="form-group">
+                                <input type="email" class="form-control" id="email" placeholder="Seu e-mail" required>
+                                <div class="error-message" id="emailError">Por favor, insira um e-mail válido.</div>
+                            </div>
+                            <div class="form-group">
+                                <textarea class="form-control" id="message" rows="4" placeholder="Sua mensagem" required></textarea>
+                                <div class="error-message" id="messageError">Por favor, insira sua mensagem.</div>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Enviar Mensagem</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>FIRE & SPICE</h3>
+                    <p>Hamburgueria gourmet com foco em ingredientes de qualidade e sabores únicos. Transformando a experiência de comer hambúrguer em algo memorável.</p>
+                    <div class="social-icons">
+                        <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Links Rápidos</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#menu">Cardápio</a></li>
+                        <li><a href="#combos">Combos</a></li>
+                        <li><a href="#story">Nossa História</a></li>
+                        <li><a href="#location">Contato</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contato</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-map-marker-alt" style="margin-right: 10px;"></i> Rua das Especiarias, 123</li>
+                        <li><i class="fas fa-phone" style="margin-right: 10px;"></i> (11) 99999-9999</li>
+                        <li><i class="fas fa-envelope" style="margin-right: 10px;"></i> contato@fireandspice.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 Fire & Spice Hamburgueria. Todos os direitos reservados. | <a href="#" style="color: #aaa;">Política de Privacidade</a> | <a href="#" style="color: #aaa;">Termos de Uso</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal de detalhes do produto -->
+    <div class="modal-overlay" id="productModal">
+        <div class="modal">
+            <button class="modal-close" id="modalClose">&times;</button>
+            <div id="modalContent">
+                <!-- Conteúdo do modal será preenchido via JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Carrinho de compras -->
+    <div class="cart-overlay" id="cartOverlay"></div>
+    <div class="cart-sidebar" id="cartSidebar">
+        <h2 style="margin-bottom: 20px; color: var(--mustard);">Seu Carrinho</h2>
+        <div id="cartItems">
+            <!-- Itens do carrinho serão inseridos via JavaScript -->
+        </div>
+        <div id="cartEmpty" style="text-align: center; padding: 40px 0;">
+            <i class="fas fa-shopping-cart" style="font-size: 3rem; color: #555; margin-bottom: 20px;"></i>
+            <p>Seu carrinho está vazio</p>
+        </div>
+        <div id="cartTotal" style="margin-top: 20px; padding-top: 20px; border-top: 1px solid #444; display: none;">
+            <div style="display: flex; justify-content: space-between; margin-bottom: 20px;">
+                <h3>Total:</h3>
+                <h3 id="totalAmount">R$ 0,00</h3>
+            </div>
+            <a href="https://wa.me/5511999999999?text=Olá,%20gostaria%20de%20fazer%20um%20pedido%20da%20Fire%20%26%20Spice!" target="_blank" class="btn btn-order" style="width: 100%;">Finalizar Pedido no WhatsApp</a>
+        </div>
+        <button class="btn btn-secondary" id="closeCart" style="width: 100%; margin-top: 20px;">Continuar Comprando</button>
+    </div>
+
+    <script>
+        // Dados do menu
+        const menuData = [
+            {
+                id: 1,
+                name: "Fire & Spice Classic",
+                category: "burger",
+                description: "Nosso carro-chefe: carne Angus 180g, queijo cheddar, bacon crocante, cebola caramelizada, alface, tomate e molho especial.",
+                price: 34.90,
+                image: "https://images.unsplash.com/photo-1553979459-d2229ba7433d?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80"
+            },
+            {
+                id: 2,
+                name: "Chama Dourada",
+                category: "chicken",
+                description: "Filé de frango empanado crocante, queijo gouda, alface, tomate, maionese de ervas finas.",
+                price: 29.90,
+                image: "https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80"
+            },
+            {
+                id: 3,
+                name: "Veggie Flame",
+                category: "veggie",
+                description: "Hambúrguer de grão-de-bico com abobrinha, queijo vegano, rúcula, tomate seco e molho de iogurte.",
+                price: 27.90,
+                image: "https://images.unsplash.com/photo-1550329531-0a035a1f2319?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80"
+            },
+            {
+                id: 4,
+                name: "Spicy Inferno",
+                category: "burger",
+                description: "Para os corajosos: carne Angus 200g, queijo pepper jack, pimentas jalapeño, cebola roxa, maionese de pimenta.",
+                price: 36.90,
+                image: "https://images.unsplash.com/photo-1565299507177-b0ac66763828?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80"
+            },
+            {
+                id: 5,
+                name: "BBQ Bacon",
+                category: "burger",
+                description: "Carne Angus 180g, queijo cheddar, bacon duplo, onion rings, molho barbecue caseiro.",
+                price: 35.90,
+                image: "https://images.unsplash.com/photo-1572802419224-296b0aeee0d9?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80"
+            },
+            {
+                id: 6,
+                name: "Mega Cheese",
+                category: "burger",
+                description: "Carne Angus 200g com quatro tipos de queijo: cheddar, mussarela, gouda e瑞士.",
+                price: 38.90,
+                image: "https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80"
+            },
+            {
+                id: 7,
+                name: "Texas Smoke",
+                category: "burger",
+                description: "Carne defumada com molho barbecue, onion rings, bacon e queijo defumado.",
+                price: 39.90,
+                image: "https://images.unsplash.com/photo-1553979459-d2229ba7433d?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80"
+            },
+            {
+                id: 8,
+                name: "Frango Crisp",
+                category: "chicken",
+                description: "Filé de frango crocante com alface, tomate, cebola roxa e maionese.",
+                price: 28.90,
+                image: "https://images.unsplash.com/photo-1567620832903-9fc6debc209f?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80"
+            },
+            {
+                id: 9,
+                name: "Chicken Grill",
+                category: "chicken",
+                description: "Frango grelhado com queijo, bacon, alface e tomate.",
+                price: 32.90,
+                image: "https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80"
+            },
+            {
+                id: 10,
+                name: "Veggie Deluxe",
+                category: "veggie",
+                description: "Hambúrguer de vegetais com abacate, rúcula, tomate seco e queijo vegano.",
+                price: 31.90,
+                image: "https://images.unsplash.com/photo-1550329531-0a035a1f2319?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80"
+            },
+            {
+                id: 11,
+                name: "Batatas Rústicas",
+                category: "side",
+                description: "Porção de batatas rústicas temperadas com alecrim e sal marinho. Acompanha molho especial.",
+                price: 18.90,
+                image: "https://images.unsplash.com/photo-1565958011703-44f9829ba187?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80"
+            },
+            {
+                id: 12,
+                name: "Onion Rings",
+                category: "side",
+                description: "Anéis de cebola empanados e fritos, crocantes por fora e macios por dentro.",
+                price: 16.90,
+                image: "https://images.unsplash.com/photo-1631452180519-c014fe946bc7?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80"
+            },
+            {
+                id: 13,
+                name: "Batata Doce Frita",
+                category: "side",
+                description: "Porção de batata-doce frita com tempero especial.",
+                price: 17.90,
+                image: "https://images.unsplash.com/photo-1529589510304-b7e994a92f60?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80"
+            },
+            {
+                id: 14,
+                name: "Nuggets de Frango",
+                category: "side",
+                description: "Porção de nuggets crocantes com molho de choice.",
+                price: 19.90,
+                image: "https://images.unsplash.com/photo-1567620832903-9fc6debc209f?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80"
+            },
+            {
+                id: 15,
+                name: "Refrigerante Artesanal",
+                category: "drink",
+                description: "Refrigerante artesanal com sabores especiais: guaraná, laranja ou limão siciliano.",
+                price: 8.90,
+                image: "https://images.unsplash.com/photo-1622483767028-3f66f32aef97?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80"
+            },
+            {
+                id: 16,
+                name: "Suco Natural",
+                category: "drink",
+                description: "Suco natural freshly squeezed: laranja, abacaxi, manga ou melancia.",
+                price: 10.90,
+                image: "https://images.unsplash.com/photo-1621506289938-a8e4df240d0b?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80"
+            },
+            {
+                id: 17,
+                name: "Milkshake Clássico",
+                category: "drink",
+                description: "Milkshake cremoso: chocolate, morango, baunilha ou cookies.",
+                price: 15.90,
+                image: "https://images.unsplash.com/photo-1577805947697-89e18249d767?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80"
+            },
+            {
+                id: 18,
+                name: "Milkshake Ovomaltine",
+                category: "drink",
+                description: "Milkshake cremoso de sorvete de baunilha com Ovomaltine e calda de chocolate.",
+                price: 18.90,
+                image: "https://images.unsplash.com/photo-1577805947697-89e18249d767?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80"
+            },
+            {
+                id: 19,
+                name: "Água Mineral",
+                category: "drink",
+                description: "Água mineral com ou sem gás.",
+                price: 5.90,
+                image: "https://images.unsplash.com/photo-1523362628745-0c100150b504?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80"
+            },
+            {
+                id: 20,
+                name: "Cerveja Artesanal",
+                category: "drink",
+                description: "Cerveja artesanal: IPA, Pilsen ou Weizen.",
+                price: 22.90,
+                image: "https://images.unsplash.com/photo-1535958636474-b021ee887b13?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80"
+            },
+            {
+                id: 21,
+                name: "Brownie de Chocolate",
+                category: "dessert",
+                description: "Brownie de chocolate meio amargo com nozes, servido quente com uma bola de sorvete de baunilha.",
+                price: 19.90,
+                image: "https://images.unsplash.com/photo-1564355808539-22fda35bed7e?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80"
+            },
+            {
+                id: 22,
+                name: "Sorvete de Taça",
+                category: "dessert",
+                description: "Taça de sorvete com três bolas: chocolate, morango e baunilha. Acompanha calda.",
+                price: 24.90,
+                image: "https://images.unsplash.com/photo-1497034825429-c343d7c6a68f?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80"
+            },
+            {
+                id: 23,
+                name: "Petit Gâteau",
+                category: "dessert",
+                description: "Bolo de chocolate cremoso por dentro, servido com sorvete de baunilha.",
+                price: 26.90,
+                image: "https://images.unsplash.com/photo-1606313564200-e75d5e30476c?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80"
+            },
+            {
+                id: 24,
+                name: "Torta de Maçã",
+                category: "dessert",
+                description: "Torta de maçã caseira com冰淇淋 de baunilha.",
+                price: 21.90,
+                image: "https://images.unsplash.com/photo-1568571780765-9276ac8b75a2?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80"
+            },
+            {
+                id: 25,
+                name: "Pudim de Leite",
+                category: "dessert",
+                description: "Pudim de leite condensado com calda de caramelo.",
+                price: 16.90,
+                image: "https://images.unsplash.com/photo-1551024506-0bccd828d307?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80"
+            },
+            {
+                id: 26,
+                name: "Açaí Premium",
+                category: "dessert",
+                description: "Açaí com granola, bananas, morangos e mel.",
+                price: 28.90,
+                image: "https://images.unsplash.com/photo-1597072689227-8882273e8f6a?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80"
+            },
+            {
+                id: 27,
+                name: "Sunday Ice Cream",
+                category: "icecream",
+                description: "Sorvete estilo sundae com múltiplas bolas, chantilly e calda de chocolate.",
+                price: 22.90,
+                image: "https://images.unsplash.com/photo-1497034825429-c343d7c6a68f?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80"
+            },
+            {
+                id: 28,
+                name: "Casquinha Crocante",
+                category: "icecream",
+                description: "Casquinha crocante com duas bolas de sorvete de sua escolha.",
+                price: 12.90,
+                image: "https://images.unsplash.com/photo-1563805042-7684c019e1cb?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80"
+            },
+            {
+                id: 29,
+                name: "Bala de Sorvete",
+                category: "icecream",
+                description: "Bala de sorvete gigantesca com múltiplos sabores.",
+                price: 18.90,
+                image: "https://images.unsplash.com/photo-1557142046-c704a3adf364?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80"
+            },
+            {
+                id: 30,
+                name: "Milk Shake Especial",
+                category: "icecream",
+                description: "Milk shake de sorvete com toppings variados e chantilly.",
+                price: 19.90,
+                image: "https://images.unsplash.com/photo-1577805947697-89e18249d767?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80"
+            }
+        ];
+
+        // Dados dos combos em destaque
+        const comboData = [
+            {
+                id: 101,
+                name: "Combo Fire & Spice",
+                description: "Nosso hambúrguer premium com cheddar especial, bacon crocante, cebolas caramelizadas e molho da casa. Acompanha batatas rústicas e refrigerante.",
+                price: 49.90,
+                image: "https://images.unsplash.com/photo-1553979459-d2229ba7433d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1968&q=80"
+            },
+            {
+                id: 102,
+                name: "Combo Chama Dourada",
+                description: "Frango empanado crocante com queijo gouda, alface, tomate e maionese de ervas. Acompanha onion rings e suco natural.",
+                price: 44.90,
+                image: "https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2071&q=80"
+            },
+            {
+                id: 103,
+                name: "Combo Veggie Flame",
+                description: "Hambúrguer vegetariano de grão-de-bico com abobrinha grelhada, queijo vegano, rúcula e molho de iogurte. Acompanha batata-doce frita.",
+                price: 39.90,
+                image: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1998&q=80"
+            }
+        ];
+
+        // Estado do carrinho
+        let cart = JSON.parse(localStorage.getItem('fireAndSpiceCart')) || [];
+        
+        // Inicialização quando o DOM estiver carregado
+        document.addEventListener('DOMContentLoaded', function() {
+            // Simular loading
+            setTimeout(() => {
+                document.getElementById('loadingOverlay').classList.add('hidden');
+            }, 2000);
+            
+            // Inicializar carrossel
+            initCarousel();
+            
+            // Renderizar menu
+            renderMenu();
+            
+            // Atualizar status do horário de funcionamento
+            updateBusinessStatus();
+            
+            // Configurar listeners
+            setupEventListeners();
+            
+            // Atualizar contador do carrinho
+            updateCartCount();
+            
+            // Configurar observador de interseção para animações de entrada
+            setupIntersectionObserver();
+            
+            // Configurar validação do formulário
+            setupFormValidation();
+            
+            // Adicionar event listeners para os botões do carrossel
+            document.querySelectorAll('.add-to-cart-carousel').forEach(button => {
+                button.addEventListener('click', function() {
+                    const itemId = parseInt(this.dataset.id);
+                    addComboToCart(itemId);
+                });
+            });
+        });
+        
+        // Configurar observador de interseção para animações
+        function setupIntersectionObserver() {
+            const observerOptions = {
+                threshold: 0.2,
+                rootMargin: '0px 0px -100px 0px'
+            };
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, observerOptions);
+            
+            // Observar elementos de qualidade
+            document.querySelectorAll('.quality-feature').forEach(el => {
+                observer.observe(el);
+            });
+        }
+        
+
+        // Inicializar carrossel
+        let currentSlide = 0;
+        const slideInterval = 5000; // 5 segundos
+        let isDragging = false;
+        let startPos = 0;
+        let currentTranslate = 0;
+        let prevTranslate = 0;
+        let animationID;
+        let getScrollableWidth = 0;
+        
+        function initCarousel() {
+            const indicators = document.querySelectorAll('.indicator');
+            const carousel = document.querySelector('.carousel');
+            const carouselSlides = document.getElementById('carouselSlides');
+            
+            // Configurar indicadores
+            indicators.forEach((indicator, index) => {
+                indicator.addEventListener('click', () => {
+                    goToSlide(index);
+                });
+            });
+            
+            // Mouse drag functionality
+            carousel.addEventListener('mousedown', (event) => {
+                isDragging = true;
+                startPos = getPositionX(event);
+                carouselSlides.style.transition = 'none';
+                animationID = requestAnimationFrame(animation);
+            });
+            
+            carousel.addEventListener('touchstart', (event) => {
+                isDragging = true;
+                startPos = getPositionX(event);
+                carouselSlides.style.transition = 'none';
+            });
+            
+            carousel.addEventListener('mouseup', () => {
+                isDragging = false;
+                cancelAnimationFrame(animationID);
+                
+                const movedBy = currentTranslate - prevTranslate;
+                
+                if (movedBy < -50 && currentSlide < 2) {
+                    currentSlide += 1;
+                } else if (movedBy > 50 && currentSlide > 0) {
+                    currentSlide -= 1;
+                }
+                
+                goToSlide(currentSlide);
+                currentTranslate = 0;
+                prevTranslate = 0;
+            });
+            
+            carousel.addEventListener('mouseleave', () => {
+                if (isDragging) {
+                    isDragging = false;
+                    cancelAnimationFrame(animationID);
+                    
+                    const movedBy = currentTranslate - prevTranslate;
+                    
+                    if (movedBy < -50 && currentSlide < 2) {
+                        currentSlide += 1;
+                    } else if (movedBy > 50 && currentSlide > 0) {
+                        currentSlide -= 1;
+                    }
+                    
+                    goToSlide(currentSlide);
+                    currentTranslate = 0;
+                    prevTranslate = 0;
+                }
+            });
+            
+            carousel.addEventListener('touchend', () => {
+                isDragging = false;
+                
+                const movedBy = currentTranslate - prevTranslate;
+                
+                if (movedBy < -50 && currentSlide < 2) {
+                    currentSlide += 1;
+                } else if (movedBy > 50 && currentSlide > 0) {
+                    currentSlide -= 1;
+                }
+                
+                goToSlide(currentSlide);
+                currentTranslate = 0;
+                prevTranslate = 0;
+            });
+            
+            carousel.addEventListener('mousemove', (event) => {
+                if (isDragging) {
+                    event.preventDefault();
+                    const currentPosition = getPositionX(event);
+                    const diff = currentPosition - startPos;
+                    currentTranslate = prevTranslate + diff;
+                }
+            });
+            
+            carousel.addEventListener('touchmove', (event) => {
+                if (isDragging) {
+                    const currentPosition = getPositionX(event);
+                    const diff = currentPosition - startPos;
+                    currentTranslate = prevTranslate + diff;
+                }
+            });
+            
+            // Impedir contexto de menu no carousel
+            carousel.addEventListener('contextmenu', (e) => e.preventDefault());
+            
+            // Iniciar transição automática
+            setInterval(() => {
+                nextSlide();
+            }, slideInterval);
+        }
+        
+        function animation() {
+            const slides = document.getElementById('carouselSlides');
+            slides.style.transform = `translateX(${currentTranslate}px)`;
+            if (isDragging) requestAnimationFrame(animation);
+        }
+        
+        function goToSlide(slideIndex) {
+            const slides = document.getElementById('carouselSlides');
+            const indicators = document.querySelectorAll('.indicator');
+            
+            currentSlide = slideIndex;
+            slides.style.transform = `translateX(-${currentSlide * 33.333}%)`;
+            
+            // Atualizar indicadores
+            indicators.forEach((indicator, index) => {
+                if (index === currentSlide) {
+                    indicator.classList.add('active');
+                } else {
+                    indicator.classList.remove('active');
+                }
+            });
+        }
+        
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % 3;
+            goToSlide(currentSlide);
+        }
+        
+        // Renderizar itens do menu
+        function renderMenu() {
+            const menuContainer = document.getElementById('menuItems');
+            menuContainer.innerHTML = '';
+            
+            menuData.forEach(item => {
+                const menuItem = document.createElement('div');
+                menuItem.className = `menu-item ${item.category}`;
+                menuItem.dataset.category = item.category;
+                menuItem.innerHTML = `
+                    <div class="menu-item-img" style="background-image: url('${item.image}')"></div>
+                    <div class="menu-item-content">
+                        <div class="menu-item-title">
+                            <h3>${item.name}</h3>
+                            <span class="price">R$ ${item.price.toFixed(2)}</span>
+                        </div>
+                        <p class="menu-item-description">${item.description}</p>
+                        <div style="display: flex; gap: 10px;">
+                            <button class="add-to-cart" data-id="${item.id}">
+                                <i class="fas fa-plus"></i> Adicionar
+                            </button>
+                            <button class="btn btn-secondary view-details" data-id="${item.id}" style="padding: 10px 15px;">
+                                Detalhes
+                            </button>
+                        </div>
+                    </div>
+                `;
+                menuContainer.appendChild(menuItem);
+            });
+            
+            // Adicionar event listeners para os botões
+            document.querySelectorAll('.add-to-cart').forEach(button => {
+                button.addEventListener('click', function() {
+                    const itemId = parseInt(this.dataset.id);
+                    addToCart(itemId);
+                });
+            });
+            
+            document.querySelectorAll('.view-details').forEach(button => {
+                button.addEventListener('click', function() {
+                    const itemId = parseInt(this.dataset.id);
+                    openProductModal(itemId);
+                });
+            });
+        }
+        
+        // Adicionar combo ao carrinho
+        function addComboToCart(itemId) {
+            const item = comboData.find(combo => combo.id === itemId);
+            if (!item) return;
+            
+            const existingItem = cart.find(cartItem => cartItem.id === itemId);
+            
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({
+                    ...item,
+                    quantity: 1
+                });
+            }
+            
+            // Atualizar localStorage
+            localStorage.setItem('fireAndSpiceCart', JSON.stringify(cart));
+            
+            // Atualizar contador
+            updateCartCount();
+            
+            // Feedback visual
+            const cartCount = document.getElementById('cartCount');
+            cartCount.style.transform = 'scale(1.5)';
+            setTimeout(() => {
+                cartCount.style.transform = 'scale(1)';
+            }, 300);
+            
+            // Mostrar mensagem de confirmação
+            showNotification(`"${item.name}" foi adicionado ao carrinho!`);
+            
+            // Se o carrinho estiver aberto, atualizar
+            if (document.getElementById('cartSidebar').classList.contains('active')) {
+                renderCartItems();
+            }
+        }
+        
+        // Configurar filtros do menu
+        function setupEventListeners() {
+            // Filtros do menu
+            document.querySelectorAll('.filter-btn').forEach(button => {
+                button.addEventListener('click', function() {
+                    // Atualizar botão ativo
+                    document.querySelectorAll('.filter-btn').forEach(btn => {
+                        btn.classList.remove('active');
+                    });
+                    this.classList.add('active');
+                    
+                    // Filtrar itens
+                    const filter = this.dataset.filter;
+                    filterMenuItems(filter);
+                });
+            });
+            
+            // Menu hamburger
+            const hamburger = document.getElementById('hamburger');
+            const navMenu = document.getElementById('navMenu');
+            
+            hamburger.addEventListener('click', () => {
+                hamburger.classList.toggle('active');
+                navMenu.classList.toggle('active');
+            });
+            
+            // Fechar menu ao clicar em um link
+            document.querySelectorAll('.nav-menu a').forEach(link => {
+                link.addEventListener('click', () => {
+                    hamburger.classList.remove('active');
+                    navMenu.classList.remove('active');
+                });
+            });
+            
+            // Carrinho
+            const cartIcon = document.getElementById('cartIcon');
+            const cartOverlay = document.getElementById('cartOverlay');
+            const cartSidebar = document.getElementById('cartSidebar');
+            const closeCart = document.getElementById('closeCart');
+            
+            cartIcon.addEventListener('click', openCart);
+            cartOverlay.addEventListener('click', closeCartFunc);
+            closeCart.addEventListener('click', closeCartFunc);
+            
+            function openCart() {
+                cartSidebar.classList.add('active');
+                cartOverlay.classList.add('active');
+                renderCartItems();
+            }
+            
+            function closeCartFunc() {
+                cartSidebar.classList.remove('active');
+                cartOverlay.classList.remove('active');
+            }
+            
+            // Modal de produto
+            const modalOverlay = document.getElementById('productModal');
+            const modalClose = document.getElementById('modalClose');
+            
+            modalClose.addEventListener('click', () => {
+                modalOverlay.classList.remove('active');
+            });
+            
+            modalOverlay.addEventListener('click', (e) => {
+                if (e.target === modalOverlay) {
+                    modalOverlay.classList.remove('active');
+                }
+            });
+            
+            // Header scroll effect
+            window.addEventListener('scroll', () => {
+                const header = document.getElementById('header');
+                if (window.scrollY > 100) {
+                    header.classList.add('scrolled');
+                } else {
+                    header.classList.remove('scrolled');
+                }
+            });
+        }
+        
+        // Filtrar itens do menu
+        function filterMenuItems(filter) {
+            const menuItems = document.querySelectorAll('.menu-item');
+            
+            menuItems.forEach(item => {
+                if (filter === 'all' || item.dataset.category === filter) {
+                    item.style.display = 'block';
+                    setTimeout(() => {
+                        item.style.opacity = '1';
+                        item.style.transform = 'translateY(0)';
+                    }, 10);
+                } else {
+                    item.style.opacity = '0';
+                    item.style.transform = 'translateY(20px)';
+                    setTimeout(() => {
+                        item.style.display = 'none';
+                    }, 300);
+                }
+            });
+        }
+        
+        // Adicionar item ao carrinho
+        function addToCart(itemId) {
+            const item = menuData.find(product => product.id === itemId);
+            if (!item) return;
+            
+            const existingItem = cart.find(cartItem => cartItem.id === itemId);
+            
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({
+                    ...item,
+                    quantity: 1
+                });
+            }
+            
+            // Atualizar localStorage
+            localStorage.setItem('fireAndSpiceCart', JSON.stringify(cart));
+            
+            // Atualizar contador
+            updateCartCount();
+            
+            // Feedback visual
+            const cartCount = document.getElementById('cartCount');
+            cartCount.style.transform = 'scale(1.5)';
+            setTimeout(() => {
+                cartCount.style.transform = 'scale(1)';
+            }, 300);
+            
+            // Mostrar mensagem de confirmação
+            showNotification(`"${item.name}" foi adicionado ao carrinho!`);
+            
+            // Se o carrinho estiver aberto, atualizar
+            if (document.getElementById('cartSidebar').classList.contains('active')) {
+                renderCartItems();
+            }
+        }
+        
+        // Mostrar notificação
+        function showNotification(message) {
+            // Remover notificação anterior se existir
+            const existingNotification = document.querySelector('.cart-notification');
+            if (existingNotification) {
+                existingNotification.remove();
+            }
+            
+            const notification = document.createElement('div');
+            notification.className = 'cart-notification';
+            notification.style.cssText = `
+                position: fixed;
+                top: 100px;
+                right: 20px;
+                background-color: var(--mustard);
+                color: var(--matte-black);
+                padding: 15px 20px;
+                border-radius: var(--border-radius);
+                box-shadow: var(--shadow-heavy);
+                z-index: 3000;
+                font-weight: 700;
+                animation: slideInRight 0.3s ease;
+            `;
+            
+            notification.innerHTML = `
+                <i class="fas fa-check-circle" style="margin-right: 10px;"></i>${message}
+            `;
+            
+            document.body.appendChild(notification);
+            
+            // Remover após 3 segundos
+            setTimeout(() => {
+                notification.style.animation = 'slideOutRight 0.3s ease';
+                setTimeout(() => {
+                    notification.remove();
+                }, 300);
+            }, 3000);
+        }
+        
+        // Adicionar estilo para a animação da notificação
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideInRight {
+                from { transform: translateX(100%); opacity: 0; }
+                to { transform: translateX(0); opacity: 1; }
+            }
+            @keyframes slideOutRight {
+                from { transform: translateX(0); opacity: 1; }
+                to { transform: translateX(100%); opacity: 0; }
+            }
+        `;
+        document.head.appendChild(style);
+        
+        // Atualizar contador do carrinho
+        function updateCartCount() {
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            const cartCount = document.getElementById('cartCount');
+            cartCount.textContent = totalItems;
+            
+            // Destacar o ícone do carrinho se houver itens
+            const cartIcon = document.getElementById('cartIcon');
+            if (totalItems > 0) {
+                cartIcon.style.backgroundColor = 'var(--vibrant-yellow)';
+                cartIcon.style.boxShadow = '0 0 15px rgba(241, 196, 15, 0.7)';
+            } else {
+                cartIcon.style.backgroundColor = 'var(--mustard)';
+                cartIcon.style.boxShadow = 'var(--shadow-medium)';
+            }
+        }
+        
+        // Renderizar itens do carrinho
+        function renderCartItems() {
+            const cartItemsContainer = document.getElementById('cartItems');
+            const cartEmpty = document.getElementById('cartEmpty');
+            const cartTotal = document.getElementById('cartTotal');
+            
+            if (cart.length === 0) {
+                cartItemsContainer.innerHTML = '';
+                cartEmpty.style.display = 'block';
+                cartTotal.style.display = 'none';
+                return;
+            }
+            
+            cartEmpty.style.display = 'none';
+            cartTotal.style.display = 'block';
+            
+            cartItemsContainer.innerHTML = '';
+            let total = 0;
+            
+            cart.forEach(item => {
+                const itemTotal = item.price * item.quantity;
+                total += itemTotal;
+                
+                const cartItem = document.createElement('div');
+                cartItem.className = 'cart-item';
+                cartItem.style.cssText = `
+                    display: flex;
+                    align-items: center;
+                    padding: 15px 0;
+                    border-bottom: 1px solid #444;
+                    gap: 15px;
+                `;
+                
+                cartItem.innerHTML = `
+                    <div style="width: 70px; height: 70px; min-width: 70px; border-radius: 8px; overflow: hidden; background-image: url('${item.image}'); background-size: cover; background-position: center;"></div>
+                    <div style="flex: 1;">
+                        <h4 style="margin-bottom: 5px; font-size: 0.95rem;">${item.name}</h4>
+                        <p style="color: var(--mustard); font-weight: 700;">R$ ${item.price.toFixed(2)}</p>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 8px;">
+                        <button class="decrease-quantity" data-id="${item.id}" style="background: #444; color: white; border: none; width: 28px; height: 28px; border-radius: 50%; cursor: pointer;">-</button>
+                        <span style="font-weight: 700; min-width: 20px; text-align: center;">${item.quantity}</span>
+                        <button class="increase-quantity" data-id="${item.id}" style="background: var(--mustard); color: black; border: none; width: 28px; height: 28px; border-radius: 50%; cursor: pointer;">+</button>
+                    </div>
+                `;
+                
+                cartItemsContainer.appendChild(cartItem);
+            });
+            
+            // Atualizar total
+            document.getElementById('totalAmount').textContent = `R$ ${total.toFixed(2)}`;
+            
+            // Adicionar event listeners para os botões de quantidade
+            document.querySelectorAll('.increase-quantity').forEach(button => {
+                button.addEventListener('click', function() {
+                    const itemId = parseInt(this.dataset.id);
+                    updateQuantity(itemId, 1);
+                });
+            });
+            
+            document.querySelectorAll('.decrease-quantity').forEach(button => {
+                button.addEventListener('click', function() {
+                    const itemId = parseInt(this.dataset.id);
+                    updateQuantity(itemId, -1);
+                });
+            });
+        }
+        
+        // Atualizar quantidade no carrinho
+        function updateQuantity(itemId, change) {
+            const itemIndex = cart.findIndex(item => item.id === itemId);
+            
+            if (itemIndex !== -1) {
+                cart[itemIndex].quantity += change;
+                
+                if (cart[itemIndex].quantity <= 0) {
+                    cart.splice(itemIndex, 1);
+                }
+                
+                // Atualizar localStorage
+                localStorage.setItem('fireAndSpiceCart', JSON.stringify(cart));
+                
+                // Atualizar contador
+                updateCartCount();
+                
+                // Renderizar novamente os itens do carrinho
+                renderCartItems();
+            }
+        }
+        
+        // Abrir modal de produto
+        function openProductModal(itemId) {
+            let item;
+            // Verificar se é um item do menu ou um combo
+            if (itemId >= 100) {
+                item = comboData.find(product => product.id === itemId);
+            } else {
+                item = menuData.find(product => product.id === itemId);
+            }
+            
+            if (!item) return;
+            
+            const modalContent = document.getElementById('modalContent');
+            const modal = document.getElementById('productModal');
+            
+            modalContent.innerHTML = `
+                <div style="display: flex; flex-wrap: wrap;">
+                    <div style="flex: 1; min-width: 300px; height: 400px; background-image: url('${item.image}'); background-size: cover; background-position: center;"></div>
+                    <div style="flex: 1; min-width: 300px; padding: 40px;">
+                        <h2 style="margin-bottom: 20px; color: var(--mustard);">${item.name}</h2>
+                        <p style="margin-bottom: 20px;">${item.description}</p>
+                        <div style="margin-bottom: 20px;">
+                            <h3 style="margin-bottom: 10px;">Descrição:</h3>
+                            <p>Produto freshly prepared com ingredientes de alta qualidade.</p>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <h2 style="color: var(--mustard);">R$ ${item.price.toFixed(2)}</h2>
+                            <button class="btn btn-primary add-to-cart-modal" data-id="${item.id}" style="padding: 12px 30px;">Adicionar ao Carrinho</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            modal.classList.add('active');
+            
+            // Adicionar event listener para o botão no modal
+            document.querySelector('.add-to-cart-modal').addEventListener('click', function() {
+                if (itemId >= 100) {
+                    addComboToCart(itemId);
+                } else {
+                    addToCart(itemId);
+                }
+                modal.classList.remove('active');
+            });
+        }
+        
+        // Atualizar status do horário de funcionamento
+        function updateBusinessStatus() {
+            const statusElement = document.getElementById('statusText');
+            const now = new Date();
+            const day = now.getDay(); // 0 = Domingo, 1 = Segunda, etc.
+            const hour = now.getHours();
+            const minute = now.getMinutes();
+            const currentTime = hour + minute / 60;
+            
+            let isOpen = false;
+            let statusText = '';
+            let statusClass = '';
+            
+            // Verificar horário de funcionamento
+            if (day >= 1 && day <= 3) { // Segunda a Quinta
+                isOpen = currentTime >= 18 && currentTime < 23;
+                statusText = isOpen ? 'Aberto agora' : 'Fechado agora';
+                statusClass = isOpen ? 'status-open' : 'status-closed';
+            } else if (day >= 4 && day <= 5) { // Sexta e Sábado
+                isOpen = currentTime >= 18 && currentTime < 24;
+                statusText = isOpen ? 'Aberto agora' : 'Fechado agora';
+                statusClass = isOpen ? 'status-open' : 'status-closed';
+            } else if (day === 0) { // Domingo
+                isOpen = currentTime >= 18 && currentTime < 22;
+                statusText = isOpen ? 'Aberto agora' : 'Fechado agora';
+                statusClass = isOpen ? 'status-open' : 'status-closed';
+            }
+            
+            statusElement.textContent = statusText;
+            statusElement.className = statusClass;
+        }
+        
+        // Configurar validação do formulário
+        function setupFormValidation() {
+            const form = document.getElementById('contactForm');
+            
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                let isValid = true;
+                
+                // Validar nome
+                const name = document.getElementById('name');
+                const nameError = document.getElementById('nameError');
+                if (name.value.trim() === '') {
+                    name.classList.add('error');
+                    nameError.classList.add('show');
+                    isValid = false;
+                } else {
+                    name.classList.remove('error');
+                    name.classList.add('success');
+                    nameError.classList.remove('show');
+                }
+                
+                // Validar email
+                const email = document.getElementById('email');
+                const emailError = document.getElementById('emailError');
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!emailRegex.test(email.value.trim())) {
+                    email.classList.add('error');
+                    emailError.classList.add('show');
+                    isValid = false;
+                } else {
+                    email.classList.remove('error');
+                    email.classList.add('success');
+                    emailError.classList.remove('show');
+                }
+                
+                // Validar mensagem
+                const message = document.getElementById('message');
+                const messageError = document.getElementById('messageError');
+                if (message.value.trim() === '') {
+                    message.classList.add('error');
+                    messageError.classList.add('show');
+                    isValid = false;
+                } else {
+                    message.classList.remove('error');
+                    message.classList.add('success');
+                    messageError.classList.remove('show');
+                }
+                
+                // Se o formulário for válido, enviar (simulação)
+                if (isValid) {
+                    alert('Mensagem enviada com sucesso! Entraremos em contato em breve.');
+                    form.reset();
+                    
+                    // Remover classes de sucesso após alguns segundos
+                    setTimeout(() => {
+                        name.classList.remove('success');
+                        email.classList.remove('success');
+                        message.classList.remove('success');
+                    }, 3000);
+                }
+            });
+        }
+    </script>
+</body>
+</html>
